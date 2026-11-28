@@ -1,21 +1,27 @@
 package uk.ac.westminster.products_api;
-
+import uk.ac.westminster.repository.*;
 import org.springframework.stereotype.Service;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+
 
 @Service
 public class ProductService {
     private List<Product> products = new ArrayList<>();
     private Long nextId = 1L;
+    private ProductRepository repository;
+
+    public ProductService(ProductRepository repository) {
+        this.repository = repository;
+    }
 
     public ProductService() {
         products.add(new DigitalProduct(
                 nextId++, "clean code (E-book)", 29.99, "/download/clean-code.pdf", 4.2));
 
         products.add ( new PhysicalProduct ( nextId++,"27-inch Monitor",249.99,5.4, "61cm*41cm*18cm"));
+
     }
 
 
